@@ -3,18 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadPublications, cleanLatex, formatAuthors, formatBibtex, getPublicationUrl } from '../utils/bibtex';
 
 const allPubs = loadPublications();
-// Top 10 Research Works from Senior Academic Promotion (SAP 2026) application
+// Top 4 Flagship Research Works
 const selectedKeys = [
-  'Zouein:2026:efficient',      // Pub 10: AV1 Motion Vectors for Gaussian Splatting (IEEE ICIP 2026)
-  'Ganbaatar:2025:consistent',  // Pub 9: Scene-Aware Illuminant Estimation with FilmLight (CVMP 2025)
-  'Bled:2025:multi',            // Pub 5: Multi Task Denoiser for Linear Inverse Problems (CVMP 2025)
-  'Vibhoothi:2025:litevpnet',   // Pub 8: LiteVPNet Video Encoding Control / TrueFrame (IEEE PCS 2025)
-  'Bled:2024:lightweight',      // Pub 6: Lightweight Video Denoising Classic Bayesian Backbone (IEEE ICME 2024)
-  'Bled:2023:pushing',          // Pub 4: Pushing Limits of Wiener Filter in Image Denoising (IEEE ICIP 2023)
-  'Vibhoothi:2023:comparison',  // Pub 7: Comparison of HDR Quality Metrics with AV1 / Google (IEEE ICME 2023)
-  'Forte:2020:interactive',     // Pub 2: Deep Object Selection, Best Paper Runner-Up (IEEE ICME 2020)
-  'Forte:2020:alpha',           // Pub 3: F, B, Alpha Matting, #1 on alphamatting.com (arXiv 2020)
-  'Piti:2007:automated'         // Pub 1: Automated Colour Grading using Colour Distribution Transfer (CVIU 2007)
+  'Zouein:2026:efficient',      // AV1 Motion Vectors for Gaussian Splatting (IEEE ICIP 2026)
+  'Ganbaatar:2025:consistent',  // Scene-Aware Illuminant Estimation with FilmLight (CVMP 2025)
+  'Forte:2020:alpha',           // F, B, Alpha Matting, #1 on alphamatting.com (arXiv 2020)
+  'Piti:2007:automated'         // Automated Colour Grading using Colour Distribution Transfer (CVIU 2007)
 ];
 
 const selectedPubs = selectedKeys
@@ -41,14 +35,6 @@ const news = [
   {
     date: '2024',
     text: 'Paper on <em>Lightweight Video Denoising Using a Classic Bayesian Backbone</em> presented at IEEE ICME 2024.'
-  },
-  {
-    date: '2023',
-    text: 'Horizon Europe project <strong>EMERALD</strong> (AI and Process Automation for Sustainable Entertainment and Media) commenced with European partners.'
-  },
-  {
-    date: '2023',
-    text: 'Paper on <em>Pushing the Limits of the Wiener Filter in Image Denoising</em> presented at IEEE ICIP 2023.'
   }
 ];
 ---
@@ -65,12 +51,12 @@ const news = [
 
     <article>
       <!-- Profile Card Floated Right (al-folio signature) -->
-      <div class="profile float-right sm:w-[32%] sm:ml-8 mb-6 w-full">
+      <div class="profile float-right sm:w-[200px] sm:ml-8 mb-6 max-w-[200px] sm:max-w-none w-full">
         <figure class="m-0">
           <img 
             src="/images/pitief.jpg" 
             alt="François Pitié" 
-            class="w-full h-auto rounded border border-[var(--theme-border)] shadow-sm object-cover"
+            class="w-full h-auto rounded border border-[var(--theme-border)] object-cover"
             loading="eager"
           />
         </figure>
@@ -92,7 +78,7 @@ const news = [
       <!-- Bio Paragraphs (wraps around floated profile) -->
       <div class="clearfix space-y-4 text-sm sm:text-base leading-relaxed text-[var(--theme-fg)]">
         <p>
-          I am an <strong>Ussher Assistant Professor</strong> in Media Signal Processing in the 
+          I am an <strong>Associate Professor</strong> in Media Signal Processing in the 
           <a href="https://www.tcd.ie/eleceng/" target="_blank" rel="noopener noreferrer">Department of Electronic &amp; Electrical Engineering</a> at 
           <a href="https://www.tcd.ie" target="_blank" rel="noopener noreferrer">Trinity College Dublin</a>. 
           I lead research within the <a href="https://sigmedia.tv" target="_blank" rel="noopener noreferrer">Sigmedia Research Group</a>, 
@@ -108,19 +94,19 @@ const news = [
       </div>
 
       <!-- News Section (al-folio clean tabular layout) -->
-      <div class="news mt-12">
+      <div class="news mt-14">
         <h2 class="text-xl font-light tracking-tight text-[var(--theme-heading)] pb-2 mb-4 border-b border-[var(--theme-border)]">
           News
         </h2>
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
-            <tbody class="divide-y divide-[var(--theme-border)]/40">
+            <tbody>
               {news.map(item => (
                 <tr class="align-top">
-                  <th scope="row" class="py-2.5 pr-4 text-left font-mono text-xs font-normal text-[var(--theme-muted)] whitespace-nowrap w-24 sm:w-28">
+                  <th scope="row" class="py-2 pr-4 text-left font-mono text-xs font-normal text-[var(--theme-muted)] whitespace-nowrap w-16 sm:w-20">
                     {item.date}
                   </th>
-                  <td class="py-2.5 text-[var(--theme-fg)] leading-relaxed" set:html={item.text} />
+                  <td class="py-2 text-[var(--theme-fg)] leading-relaxed" set:html={item.text} />
                 </tr>
               ))}
             </tbody>
@@ -129,13 +115,13 @@ const news = [
       </div>
 
       <!-- Selected Publications (al-folio bibliography format) -->
-      <div class="publications mt-12">
-        <div class="flex items-baseline justify-between pb-2 mb-4 border-b border-[var(--theme-border)]">
+      <div class="publications mt-14">
+        <div class="flex items-baseline justify-between pb-2 mb-5 border-b border-[var(--theme-border)]">
           <h2 class="text-xl font-light tracking-tight text-[var(--theme-heading)]">Selected Publications</h2>
-          <a href="/publications" class="text-xs text-[var(--theme-link)] hover:text-[var(--theme-accent)]">all publications &rarr;</a>
+          <a href="/publications" class="text-xs text-[var(--theme-muted)] hover:text-[var(--theme-accent)] transition-colors">all publications &rarr;</a>
         </div>
 
-        <ol class="bibliography space-y-5">
+        <ol class="bibliography space-y-6">
           {selectedPubs.map((pub, idx) => {
             const bibKey = pub.citationKey;
             const bibText = formatBibtex(pub);
@@ -145,9 +131,9 @@ const news = [
 
             return (
               <li class="bibliography-item">
-                <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
-                  <!-- Venue / Year badge -->
-                  <div class="sm:w-24 shrink-0">
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                  <!-- Year -->
+                  <div class="sm:w-16 shrink-0">
                     <span class="badge-abbr">
                       {pub.entryTags.year || 'Pub'}
                     </span>
@@ -155,9 +141,9 @@ const news = [
 
                   <!-- Details -->
                   <div class="flex-1 min-w-0">
-                    <div class="font-semibold text-sm text-[var(--theme-heading)] leading-snug">
+                    <div class="font-medium text-sm text-[var(--theme-heading)] leading-snug">
                       {pubUrl ? (
-                        <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-accent)]">
+                        <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--theme-heading)] hover:text-[var(--theme-accent)] transition-colors">
                           {cleanLatex(pub.entryTags.title)}
                         </a>
                       ) : (

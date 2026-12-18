@@ -94,7 +94,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
               <span>Course Lecture Notes & Open Courseware</span>
               <span class="text-xs font-mono text-[var(--theme-muted)]">({lectureNotes.length})</span>
             </h2>
-            <ol class="bibliography space-y-5">
+            <ol class="bibliography space-y-6">
               {lectureNotes.map((pub, idx) => {
                 const uniqueKey = `note-${idx}`;
                 const pubUrl = getPublicationUrl(pub);
@@ -107,7 +107,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
                       <div class="flex-1 min-w-0">
                         <div class="font-semibold text-sm text-[var(--theme-heading)] leading-snug">
                           {pubUrl ? (
-                            <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-accent)]">
+                            <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--theme-heading)] hover:text-[var(--theme-accent)] transition-colors">
                               {cleanLatex(pub.entryTags.title)}
                             </a>
                           ) : cleanLatex(pub.entryTags.title)}
@@ -141,7 +141,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
             <span>Peer-Reviewed Publications</span>
             <span class="text-xs font-mono text-[var(--theme-muted)]">({peerReviewedPubs.length})</span>
           </h2>
-          <ol class="bibliography space-y-5">
+          <ol class="bibliography space-y-6">
             {peerReviewedPubs.map((pub, idx) => {
               const uniqueKey = `peer-${idx}`;
               const pubUrl = getPublicationUrl(pub);
@@ -155,7 +155,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
                     <div class="flex-1 min-w-0">
                       <div class="font-semibold text-sm text-[var(--theme-heading)] leading-snug">
                         {pubUrl ? (
-                          <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-accent)]">
+                          <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--theme-heading)] hover:text-[var(--theme-accent)] transition-colors">
                             {cleanLatex(pub.entryTags.title)}
                           </a>
                         ) : cleanLatex(pub.entryTags.title)}
@@ -191,7 +191,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
               <span>Preprints & Other Works</span>
               <span class="text-xs font-mono text-[var(--theme-muted)]">({preprintsAndOther.length})</span>
             </h2>
-            <ol class="bibliography space-y-5">
+            <ol class="bibliography space-y-6">
               {preprintsAndOther.map((pub, idx) => {
                 const uniqueKey = `prep-${idx}`;
                 const pubUrl = getPublicationUrl(pub);
@@ -205,7 +205,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
                       <div class="flex-1 min-w-0">
                         <div class="font-semibold text-sm text-[var(--theme-heading)] leading-snug">
                           {pubUrl ? (
-                            <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-accent)]">
+                            <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--theme-heading)] hover:text-[var(--theme-accent)] transition-colors">
                               {cleanLatex(pub.entryTags.title)}
                             </a>
                           ) : cleanLatex(pub.entryTags.title)}
@@ -245,7 +245,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
               <span>Software & Commercial Tools</span>
               <span class="text-xs font-mono text-[var(--theme-muted)]">({software.length})</span>
             </h2>
-            <ol class="bibliography space-y-5">
+            <ol class="bibliography space-y-6">
               {software.map((pub, idx) => {
                 const uniqueKey = `soft-${idx}`;
                 return (
@@ -286,7 +286,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
               <span>Visual Productions</span>
               <span class="text-xs font-mono text-[var(--theme-muted)]">({visualProductions.length})</span>
             </h2>
-            <ol class="bibliography space-y-5">
+            <ol class="bibliography space-y-6">
               {visualProductions.map((pub, idx) => {
                 const uniqueKey = `vis-${idx}`;
                 return (
@@ -327,7 +327,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
               <span>Theses</span>
               <span class="text-xs font-mono text-[var(--theme-muted)]">({theses.length})</span>
             </h2>
-            <ol class="bibliography space-y-5">
+            <ol class="bibliography space-y-6">
               {theses.map((pub, idx) => {
                 const uniqueKey = `thes-${idx}`;
                 return (
@@ -368,7 +368,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
               <span>Patents</span>
               <span class="text-xs font-mono text-[var(--theme-muted)]">({patents.length})</span>
             </h2>
-            <ol class="bibliography space-y-5">
+            <ol class="bibliography space-y-6">
               {patents.map((pub, idx) => {
                 const uniqueKey = `pat-${idx}`;
                 const pubUrl = pub.entryTags.url || null;
@@ -381,7 +381,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
                       <div class="flex-1 min-w-0">
                         <div class="font-semibold text-sm text-[var(--theme-heading)] leading-snug">
                           {pubUrl ? (
-                            <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-accent)]">
+                            <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--theme-heading)] hover:text-[var(--theme-accent)] transition-colors">
                               {cleanLatex(pub.entryTags.title)}
                             </a>
                           ) : cleanLatex(pub.entryTags.title)}
@@ -420,7 +420,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
               <span>{year}</span>
               <span class="text-xs font-mono text-[var(--theme-muted)]">({groupedByYear[year].length})</span>
             </h2>
-            <ol class="bibliography space-y-5">
+            <ol class="bibliography space-y-6">
               {groupedByYear[year].map((pub, idx) => {
                 const uniqueKey = `year-${year}-${idx}`;
                 const pubUrl = getPublicationUrl(pub);
@@ -435,7 +435,7 @@ const years = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
                       <div class="flex-1 min-w-0">
                         <div class="font-semibold text-sm text-[var(--theme-heading)] leading-snug">
                           {pubUrl ? (
-                            <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-accent)]">
+                            <a href={pubUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--theme-heading)] hover:text-[var(--theme-accent)] transition-colors">
                               {cleanLatex(pub.entryTags.title)}
                             </a>
                           ) : cleanLatex(pub.entryTags.title)}

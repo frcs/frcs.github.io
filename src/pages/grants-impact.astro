@@ -72,23 +72,23 @@ const competitiveGrants = [
     </header>
 
     <article>
-      <div class="space-y-6">
+      <div class="space-y-8">
         {competitiveGrants.map(g => (
-          <div class="p-5 rounded border border-[var(--theme-border)] bg-[var(--theme-card)]/25 flex flex-col sm:flex-row sm:items-start justify-between gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
             <div class="flex-1">
               <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
-                <h3 class="font-semibold text-base text-[var(--theme-heading)]">{g.title}</h3>
+                <h3 class="font-medium text-base text-[var(--theme-heading)]">{g.title}</h3>
                 <span class="text-xs font-mono text-[var(--theme-muted)] shrink-0">{g.period}</span>
               </div>
-              <div class="text-xs text-[var(--theme-muted)] mb-2.5">
-                <span class="font-medium text-[var(--theme-heading)]">{g.funder}</span> &bull; <span>{g.role}</span>
+              <div class="text-xs text-[var(--theme-muted)] mb-2">
+                <span class="font-medium text-[var(--theme-fg)]">{g.funder}</span> &bull; <span>{g.role}</span>
               </div>
               <p class="text-sm text-[var(--theme-fg)] leading-relaxed">
                 {g.details}
               </p>
             </div>
             {g.logo && (
-              <div class="shrink-0 flex items-center justify-center p-2 rounded bg-white border border-[var(--theme-border)] w-28 h-14 self-start sm:self-center shadow-xs">
+              <div class="shrink-0 flex items-center justify-center w-24 h-12 self-start sm:self-center">
                 <img 
                   src={g.logo} 
                   alt={g.funder} 

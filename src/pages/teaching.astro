@@ -88,13 +88,13 @@ const priorModules = [
         Undergraduate and postgraduate courses delivered at the Department of Electronic & Electrical Engineering, Trinity College Dublin.
       </p>
 
-      <!-- Segmented Tabs (Variant C) -->
-      <div class="flex items-center gap-2 mt-5 text-xs font-mono">
+      <!-- Quiet Underline Tabs -->
+      <div class="flex items-center gap-5 mt-5 text-xs font-mono">
         <button 
           type="button" 
           id="tab-btn-courses"
           data-tab="courses" 
-          class="tab-btn active px-3.5 py-1.5 rounded border border-[var(--theme-heading)] bg-[var(--theme-heading)] text-[var(--theme-bg)] transition-colors cursor-pointer font-medium"
+          class="tab-btn active pb-1.5 border-b-2 border-[var(--theme-accent)] text-[var(--theme-accent)] font-medium transition-colors cursor-pointer"
         >
           Current Modules
         </button>
@@ -102,7 +102,7 @@ const priorModules = [
           type="button" 
           id="tab-btn-philosophy"
           data-tab="philosophy" 
-          class="tab-btn px-3.5 py-1.5 rounded border border-[var(--theme-border)] text-[var(--theme-muted)] hover:text-[var(--theme-accent)] transition-colors cursor-pointer"
+          class="tab-btn pb-1.5 border-b-2 border-transparent text-[var(--theme-muted)] hover:text-[var(--theme-heading)] transition-colors cursor-pointer"
         >
           Teaching Philosophy
         </button>
@@ -110,7 +110,7 @@ const priorModules = [
           type="button" 
           id="tab-btn-archive"
           data-tab="archive" 
-          class="tab-btn px-3.5 py-1.5 rounded border border-[var(--theme-border)] text-[var(--theme-muted)] hover:text-[var(--theme-accent)] transition-colors cursor-pointer"
+          class="tab-btn pb-1.5 border-b-2 border-transparent text-[var(--theme-muted)] hover:text-[var(--theme-heading)] transition-colors cursor-pointer"
         >
           Past Archive
         </button>
@@ -125,8 +125,8 @@ const priorModules = [
           {currentModules.map(m => (
             <div class="space-y-2 pb-6 border-b border-[var(--theme-border)]/50 last:border-b-0 last:pb-0">
               <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                <h2 class="font-semibold text-base text-[var(--theme-heading)]">
-                  <a href={m.pageUrl} class="hover:text-[var(--theme-accent)] transition-colors">
+                <h2 class="font-medium text-base text-[var(--theme-heading)]">
+                  <a href={m.pageUrl} class="text-[var(--theme-heading)] hover:text-[var(--theme-accent)] transition-colors">
                     <span class="font-mono text-xs text-[var(--theme-muted)] mr-1.5">{m.code}:</span>
                     <span>{m.title}</span>
                   </a>
@@ -281,8 +281,8 @@ const priorModules = [
       });
 
       buttons.forEach(btn => {
-        btn.classList.remove('active', 'bg-[var(--theme-heading)]', 'text-[var(--theme-bg)]', 'border-[var(--theme-heading)]', 'font-medium');
-        btn.classList.add('text-[var(--theme-muted)]', 'border-[var(--theme-border)]');
+        btn.classList.remove('active', 'border-[var(--theme-accent)]', 'text-[var(--theme-accent)]', 'font-medium');
+        btn.classList.add('border-transparent', 'text-[var(--theme-muted)]');
       });
 
       const activePane = document.getElementById(`tab-pane-${tabId}`);
@@ -293,8 +293,8 @@ const priorModules = [
       }
 
       if (activeBtn) {
-        activeBtn.classList.add('active', 'bg-[var(--theme-heading)]', 'text-[var(--theme-bg)]', 'border-[var(--theme-heading)]', 'font-medium');
-        activeBtn.classList.remove('text-[var(--theme-muted)]', 'border-[var(--theme-border)]');
+        activeBtn.classList.add('active', 'border-[var(--theme-accent)]', 'text-[var(--theme-accent)]', 'font-medium');
+        activeBtn.classList.remove('border-transparent', 'text-[var(--theme-muted)]');
       }
 
       // Update URL hash
